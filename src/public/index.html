@@ -1,0 +1,92 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Excel → MongoDB Manager</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Excel → MongoDB Manager</h1>
+
+    <section class="card">
+      <h2>Upload File</h2>
+      <div id="dropzone" class="dropzone">
+        <input type="file" id="file" accept=".xlsx,.xls,.csv,.ods" />
+        <p>Drag & drop .csv, .xlsx, .xls, .ods here or click to select</p>
+      </div>
+      <div class="mapping">
+        <div>
+          <label>Mode</label>
+          <select id="mode">
+            <option value="simple">Simple (code, name, value)</option>
+            <option value="qa">Q&A (question, answer, options)</option>
+          </select>
+        </div>
+        <div>
+          <label>Unique Key</label>
+          <input type="text" id="uniqueKey" value="code" />
+        </div>
+        <div>
+          <label>Conflict</label>
+          <select id="conflictStrategy">
+            <option value="overwrite">Overwrite</option>
+            <option value="skip">Skip</option>
+            <option value="report">Report</option>
+          </select>
+        </div>
+        <div>
+          <label>Delete Missing</label>
+          <input type="checkbox" id="deleteMissing" />
+        </div>
+      </div>
+      <div id="preview" class="tabs">
+        <div class="tab-headers" id="tab-headers"></div>
+        <div class="tab-contents" id="tab-contents"></div>
+      </div>
+      <div class="mapping" id="sheet-mapping-container" style="display:none"></div>
+      <div class="actions">
+        <button id="btn-preview" class="button">Preview</button>
+        <button id="btn-commit" class="button">Commit</button>
+      </div>
+      <div id="upload-result" class="muted"></div>
+    </section>
+
+    <section class="card">
+      <h2>Manage Records</h2>
+      <div class="toolbar">
+        <input type="text" id="search" placeholder="Search code or name" />
+        <button id="refresh">Refresh</button>
+      </div>
+
+      <form id="create-form" class="inline-form">
+        <input type="text" id="create-code" placeholder="code" required />
+        <input type="text" id="create-name" placeholder="name" />
+        <input type="number" id="create-value" placeholder="value" />
+        <button type="submit">Add</button>
+      </form>
+
+      <table id="records-table">
+        <thead>
+          <tr>
+            <th>dataset</th>
+            <th>sheet</th>
+            <th>key</th>
+            <th>data</th>
+            <th>actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="pager">
+        <button id="prevPage" class="button">Prev</button>
+        <span id="pageInfo" class="muted"></span>
+        <button id="nextPage" class="button">Next</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/main.js"></script>
+</body>
+</html>
