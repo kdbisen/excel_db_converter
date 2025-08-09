@@ -37,25 +37,28 @@ type RecordsResponse = {
   pages: number;
 };
 
+const API_BASE: string = (import.meta as any).env?.VITE_API_BASE || 'http://localhost:8080';
+const http = axios.create({ baseURL: API_BASE });
+
 function useApi() {
   const list = useCallback(async (q: string, page: number, limit: number) => {
-    const { data } = await axios.get<RecordsResponse>('/api/records', { params: { q, page, limit } });
+    const { data } = await http.get<RecordsResponse>('/api/records', { params: { q, page, limit } });
     return data;
   }, []);
 
   const remove = useCallback(async (id: string) => {
-    await axios.delete(`/api/records/${id}`);
+    await http.delete(`/api/records/${id}`);
   }, []);
 
   const update = useCallback(async (id: string, payload: Partial<RecordDoc>) => {
-    const { data } = await axios.put(`/api/records/${id}`, payload);
+    const { data } = await http.put(`/api/records/${id}`, payload);
     return data as RecordDoc;
   }, []);
 
   const preview = useCallback(async (file: File) => {
     const fd = new FormData();
     fd.append('file', file);
-    const { data } = await axios.post<PreviewResponse>('/api/upload/preview', fd);
+    const { data } = await http.post<PreviewResponse>('/api/upload/preview', fd);
     return data;
   }, []);
 
@@ -77,7 +80,7 @@ function useApi() {
     fd.append('conflictStrategy', conflictStrategy);
     fd.append('deleteMissing', deleteMissing ? 'true' : 'false');
     if (dataset) fd.append('dataset', dataset);
-    const { data } = await axios.post('/api/upload/commit', fd);
+    const { data } = await http.post('/api/upload/commit', fd);
     return data;
   }, []);
 
@@ -371,7 +374,7 @@ export default function App() {
   useEffect(() => {
     const load = async () => {
       try {
-        const { data } = await axios.get('/api/status');
+        const { data } = await http.get('/api/status');
         setStatus(data);
       } catch {}
     };
