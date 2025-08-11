@@ -1,69 +1,211 @@
-# React + TypeScript + Vite
+# Bank KYC Management System
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A comprehensive React TypeScript application for managing Know Your Customer (KYC) onboarding processes with dynamic forms based on country and member type requirements.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+### 🏦 KYC Management
+- **Dynamic Form Generation**: Questions automatically adapt based on country and member type
+- **Multi-Country Support**: Pre-configured for US, India, UK, and Singapore
+- **Member Type Classification**: 
+  - Core Members (Owners/Directors)
+  - Beneficial Owners (>25% Ownership)
+  - Inherited Members (Successors/Heirs)
+  - Appendix Members (Signatories/Nominees)
+  - Additional Members (Employees/Users)
 
-## Expanding the ESLint configuration
+### 📊 Data Management with AG Grid
+- **Advanced Data Grid**: Sort, filter, and paginate KYC records
+- **Export Capabilities**: Export to CSV and Excel formats
+- **Real-time Updates**: Status changes and data modifications
+- **Responsive Design**: Works on desktop and mobile devices
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### 🔄 Workflow Management
+- **Status Tracking**: Draft → Submitted → Approved/Rejected
+- **Document Management**: File upload and verification tracking
+- **Audit Trail**: Complete history of changes and updates
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+### 📁 Excel Integration
+- **File Upload**: Drag-and-drop Excel file support
+- **Multiple Formats**: .xlsx, .xls, .csv, .ods
+- **Data Preview**: Real-time preview before processing
+- **MongoDB Integration**: Save processed data to database
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## Technology Stack
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+- **Frontend**: React 19 + TypeScript
+- **UI Framework**: Ant Design 5
+- **Data Grid**: AG Grid Community
+- **File Upload**: React Dropzone
+- **HTTP Client**: Axios
+- **Build Tool**: Vite
+
+## Getting Started
+
+### Prerequisites
+- Node.js 18+ 
+- npm or yarn
+
+### Installation
+
+1. **Clone the repository**
+   ```bash
+   git clone <repository-url>
+   cd excel_db_converter/client
+   ```
+
+2. **Install dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **Start development server**
+   ```bash
+   npm run dev
+   ```
+
+4. **Open browser**
+   Navigate to `http://localhost:5173`
+
+## Usage
+
+### Dashboard
+- View KYC statistics and recent activity
+- Quick access to create new KYC records
+- Overview of pending, approved, and rejected applications
+
+### KYC Management
+- **Create New KYC**: Click "New KYC Record" button
+- **Select Country**: Choose from US, India, UK, Singapore
+- **Select Member Type**: Choose appropriate member classification
+- **Fill Form**: Dynamic questions appear based on selection
+- **Save/Submit**: Save as draft or submit for review
+
+### Excel Upload
+- Drag and drop Excel files or click to browse
+- Preview data before processing
+- Export processed data to CSV/Excel
+- Save to MongoDB database
+
+## Country-Specific Requirements
+
+### United States (US)
+- **Required Documents**: SSN, Passport, FATCA Declaration
+- **Special Fields**: Political Exposure Person (PEP) screening
+- **Tax Compliance**: FATCA requirements
+
+### India (IN)
+- **Required Documents**: PAN Card, Aadhaar (optional), Passport
+- **Special Fields**: Source of wealth declaration
+- **Tax Compliance**: PAN-based identification
+
+### United Kingdom (UK)
+- **Required Documents**: National Insurance Number, Passport
+- **Special Fields**: UBO register compliance
+- **Tax Compliance**: NIN-based identification
+
+### Singapore (SG)
+- **Required Documents**: NRIC, Tax Reference Number
+- **Special Fields**: Enhanced due diligence for high-risk countries
+- **Tax Compliance**: Local tax system requirements
+
+## Member Type Questions
+
+### Core Members
+- Full legal name and identification
+- Government-issued ID details
+- Proof of address
+- Tax identification numbers
+- PEP status and source of wealth
+- Signature specimens
+
+### Beneficial Owners
+- Ownership percentage details
+- Control rights verification
+- Source of funds for ownership
+- Enhanced due diligence requirements
+
+### Inherited Members
+- Proof of inheritance/succession
+- Previous owner details
+- Transfer circumstances
+- Tax implications
+
+### Appendix Members
+- Identity verification
+- Authorization letters/mandates
+- Role and access scope
+- Background checks
+
+### Additional Members
+- Employment verification
+- Role descriptions
+- Delegated powers
+- Contact information
+
+## Data Export
+
+The system supports multiple export formats:
+
+### CSV Export
+- Comma-separated values format
+- Compatible with Excel and other spreadsheet applications
+- Includes all KYC data fields
+
+### Excel Export
+- Native Excel format (.xlsx)
+- Preserves formatting and data types
+- Multiple sheets for different data categories
+
+## API Integration
+
+The application is designed to work with a Spring Boot backend:
+
+- **Base URL**: `http://localhost:8080`
+- **Endpoints**:
+  - `POST /api/upload/preview` - Excel file preview
+  - `GET /api/collections/{name}/exists` - Check collection existence
+  - `POST /api/collections/save` - Save data to MongoDB
+
+## Development
+
+### Project Structure
+```
+src/
+├── components/
+│   ├── KYCForm.tsx          # Dynamic KYC form component
+│   ├── KYCDataGrid.tsx      # AG Grid data display
+│   └── KYCDetailView.tsx    # Detailed record view
+├── types/
+│   └── kyc.ts              # TypeScript type definitions
+├── App.tsx                 # Main application component
+└── main.tsx               # Application entry point
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Available Scripts
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run lint` - Run ESLint
+- `npm run preview` - Preview production build
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+### Environment Variables
+Create a `.env` file in the client directory:
+```env
+VITE_API_BASE=http://localhost:8080
 ```
+
+## Contributing
+
+1. Fork the repository
+2. Create a feature branch
+3. Make your changes
+4. Run tests and linting
+5. Submit a pull request
+
+## License
+
+This project is licensed under the MIT License.
+
+## Support
+
+For support and questions, please contact the development team or create an issue in the repository.
